@@ -1,0 +1,13 @@
+# Opcional: implantação pela linha de comando (npx wrangler deploy). Preencha os IDs.
+name = "printforge-comercial"
+main = "dist/worker.js"
+compatibility_date = "2026-11-01"
+[[d1_databases]]
+binding = "DB"
+database_name = "printforge"
+database_id = "PREENCHER"
+[[kv_namespaces]]
+binding = "FILES"
+id = "PREENCHER"
+[triggers]
+crons = ["* * * * *"]

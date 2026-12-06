@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrintForge Studio – Chaveiros NFC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: oficina de impressão 3D com atitude de marca esportiva — direto, confiante, sem exagero
+   IDEA: a página é o próprio chaveiro PrintForge: preto, contorno grosso, faixa vermelha com "STUDIO" no meio
+   PICTURE: os dois chaveiros da marca flutuando ao redor do celular que roda o vídeo real do NFC
+   COLOUR and TYPE: preto #0b0b0d dominante, branco, vermelho #e10600 da logo; Russo One (eco do lettering PRINTFORGE) + Inter
+   LAYOUT: faixa preta sangrando nas bordas no topo e no rodapé, cartões com contorno grosso arredondado como o chaveiro */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e11);--ink:light-dark(#0b0b0d,#f4f4f5);--soft:light-dark(#f3f3f4,#18181c);--line:light-dark(#0b0b0d,#3a3a42);--mut:light-dark(#4b4b55,#a9a9b3);--red:#e10600;--red2:light-dark(#c40500,#ff3b30);--blk:#0b0b0d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Russo One",Inter,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(28px,4vw,42px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;font:700 17px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wa{background:#1fae5b;color:#fff}.wa:hover{background:#178f4a}
+.stripe{display:flex;align-items:center;gap:14px;font:400 13px "Russo One",sans-serif;letter-spacing:.32em;color:var(--mut)}
+.stripe::before,.stripe::after{content:"";height:6px;border-radius:6px;background:var(--red);flex:0 0 42px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blk);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--red)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:30px}
+.brand img{width:54px;height:auto}
+.brand b{font:400 20px "Russo One",sans-serif;letter-spacing:.02em;line-height:1}
+.brand small{display:block;font:400 11px "Russo One",sans-serif;letter-spacing:.38em;color:#ff4b40;margin-top:4px}
+.hero h1{font-size:clamp(34px,5.2vw,60px)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{font-size:18px;max-width:34em;margin:18px 0 26px;color:#d6d6db}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:15px;color:#d6d6db}
+.meta b{color:#fff}
+.meta span{display:inline-flex;align-items:center;gap:8px}.meta span::before{content:"";width:8px;height:8px;background:var(--red);border-radius:2px;transform:rotate(45deg)}
+.stage{position:relative;display:flex;justify-content:center;padding:28px 0 18px}
+.phone{width:min(280px,64vw);aspect-ratio:478/850;border-radius:34px;background:#000;padding:9px;box-shadow:0 30px 60px -18px rgba(225,6,0,.35),inset 0 0 0 3px #2a2a30;position:relative;z-index:1}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:26px;display:block;background:#111}
+.snd{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--red);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:3}.snd.off{display:none}
+.kc{position:absolute;z-index:2;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6));animation:sway 5s ease-in-out infinite;transform-origin:50% 6%}
+.kc.a{width:min(210px,40vw);right:max(-10px,calc(50% - 300px));top:0;--r:9deg}
+.kc.b{width:min(150px,30vw);left:max(-6px,calc(50% - 270px));bottom:4%;--r:-8deg;animation-delay:-2.4s}
+@keyframes sway{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * -.4))}}
+.cap{text-align:center;font-size:13px;color:#b9b9c2;margin-top:12px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.kc.a{right:2%}.kc.b{left:2%}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="kc-contorno.png" alt=""><div><b>PRINTFORGE</b><small>STUDIO</small></div></div>
+      <h1>Chaveiros com a <em>sua marca</em> que abrem seu WhatsApp com um toque.</h1>
+      <p class="lead">Brinde personalizado impresso em 3D, com NFC: o cliente aproxima o celular e cai direto no seu WhatsApp, Instagram, cardápio ou site. Ele guarda o chaveiro e não perde seu contato.</p>
+      <a class="btn wa js-wa" data-msg="Olá! Vi a página da PrintForge e quero saber mais sobre os chaveiros personalizados com NFC." href="https://wa.me/556198193878">Pedir orçamento no WhatsApp</a>
+      <div class="meta"><span>A partir de <b>50 unidades</b></span><span>Marca e NFC <b>inclusos</b></span><span>Orçamento <b>sem pagamento antecipado</b></span></div>
+    </div>
+    <div>
+      <div class="stage">
+        <img class="kc a" src="kc-contorno.png" alt="Chaveiro no formato do contorno da logo PrintForge">
+        <div class="phone"><video id="demo" src="printforge-video.mp4" poster="poster2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: os chaveiros PrintForge com NFC e como funcionam"></video><button class="snd" id="snd" type="button" aria-label="Ativar som do vídeo">🔊 Ativar som</button></div>
+        <img class="kc b" src="kc-redondo.png" alt="Chaveiro redondo com a logo PrintForge">
+      </div>
+      <p class="cap">Toque no vídeo para ouvir como funciona. Seu chaveiro chega configurado e embalado.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.models .wrap{display:grid;gap:22px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mcard{border:4px solid var(--line);border-radius:30px;padding:22px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;background:var(--bg)}
+.mcard img{width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.mcard h3{font-size:22px;margin-bottom:6px}.mcard p{margin:0;color:var(--mut)}
+.mnote{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}.mcard{grid-template-columns:110px minmax(0,1fr)}}
+</style>
+<section class="band models" id="modelos">
+  <div class="wrap">
+    <div class="stripe">MODELOS</div>
+    <h2>Dois formatos, sempre com a sua logo</h2>
+    <div class="mgrid">
+      <div class="mcard"><img src="kc-contorno.png" alt="Modelo contorno da logo"><div><h3>Contorno da logo</h3><p>O chaveiro acompanha o desenho da sua marca. Fica marcante e único, ideal para quem tem um símbolo forte.</p></div></div>
+      <div class="mcard"><img src="kc-redondo.png" alt="Modelo redondo"><div><h3>Redondo</h3><p>Formato clássico com borda colorida. Funciona para qualquer logo e destaca bem nomes longos.</p></div></div>
+    </div>
+    <p class="mnote">Imagens ilustrativas com a marca PrintForge. A proposta do seu chaveiro é feita com a sua logo, em até 4 cores sólidas, e passa por revisão antes da produção.</p>
+  </div>
+</section>
+
+<style>
+.how{background:var(--soft)}
+.how ol{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.how li{background:var(--bg);border:4px solid var(--line);border-radius:26px;padding:22px}
+.how li b{display:block;font:400 20px "Russo One",sans-serif;margin-bottom:6px}
+.how .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font:400 17px "Russo One";margin-bottom:12px}
+.how .note{margin-top:18px;font-size:14px;color:var(--mut)}
+@media(max-width:760px){.how ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how" id="como-funciona">
+  <div class="wrap">
+    <div class="stripe">COMO FUNCIONA</div>
+    <h2>Do seu logo ao chaveiro na mão do cliente</h2>
+    <ol>
+      <li><span class="n">1</span><b>Você manda a logo e o link</b>Diz para onde o NFC deve levar: WhatsApp, Instagram, site, cardápio ou catálogo.</li>
+      <li><span class="n">2</span><b>Montamos a proposta visual</b>Uma prévia com a sua marca, cores e formato. Ajustes simples entram em novas versões.</li>
+      <li><span class="n">3</span><b>Produzimos e entregamos</b>Produção em cerca de 2 semanas e meia após a aprovação; a entrega é feita pelo Gabriel.</li>
+    </ol>
+    <p class="note">O NFC funciona em celulares compatíveis com leitura NFC (a maioria dos modelos recentes). Nem todo aparelho tem esse recurso.</p>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:26px}
+.use{text-decoration:none;color:inherit;cursor:pointer;background:var(--bg);border:3px solid var(--line);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.use:hover{border-color:var(--red);transform:translateY(-2px)}
+.use b{font:400 19px "Russo One",sans-serif}.use span{color:var(--mut);font-size:15px}
+.use em{font-style:normal;font-weight:700;color:var(--red2);font-size:14px;margin-top:4px}
+</style>
+<section class="band" id="ideias">
+  <div class="wrap">
+    <div class="stripe">IDEIAS</div>
+    <h2>Uma ideia para cada tipo de negócio</h2>
+    <div class="grid" id="uses"></div>
+  </div>
+</section>
+
+<style>
+.price{background:var(--blk);color:#fff}
+.price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.price .stripe{color:#b9b9c2}
+.tiers{display:grid;gap:12px;margin-top:24px}
+.tier{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-radius:22px;border:3px solid #34343c}
+.tier.hi{border-color:var(--red);background:#17070a}
+.tier b{font:400 32px "Russo One",sans-serif;white-space:nowrap}.tier small{font-size:14px;color:#b9b9c2}
+.terms{margin:20px 0 0;padding-left:18px;color:#c9c9d1;font-size:15px}.terms li{margin:4px 0}
+.calc{background:#fff;color:#0b0b0d;border:4px solid var(--red);border-radius:30px;padding:clamp(20px,3vw,32px)}
+.calc label{display:block;font-weight:700;margin-bottom:8px}
+.qty{display:flex;gap:8px;align-items:center}
+.qty input{width:100%;min-height:54px;font:400 24px "Russo One",sans-serif;padding:0 16px;border-radius:14px;border:3px solid #0b0b0d;background:#fff;color:#0b0b0d}
+.qty button{min-width:54px;min-height:54px;border-radius:14px;border:0;background:#0b0b0d;color:#fff;font:400 24px "Russo One";cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #0b0b0d;background:#fff;color:#0b0b0d;font:600 15px Inter;cursor:pointer}
+.chips button:hover{background:#0b0b0d;color:#fff}
+.total{font:400 clamp(40px,6vw,58px)/1 "Russo One",sans-serif;color:var(--red);white-space:nowrap}
+.unit{color:#4b4b55;margin:6px 0 14px}.warn{color:#c40500;font-weight:700;min-height:1.5em}
+.calc .fine{font-size:13px;color:#4b4b55;margin-top:14px}
+@media(max-width:860px){.price .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band price" id="precos">
+  <div class="wrap">
+    <div>
+      <div class="stripe">PREÇOS</div>
+      <h2 style="margin-top:10px">Preço por unidade, já com sua marca e NFC</h2>
+      <div class="tiers">
+        <div class="tier"><div>50 a 149 unidades<br><small>pedido mínimo: 50</small></div><b>R$ 14,50</b></div>
+        <div class="tier hi"><div>150 unidades ou mais<br><small>melhor preço por unidade</small></div><b>R$ 12,00</b></div>
+      </div>
+      <ul class="terms">
+        <li>Pagamento: 50% para iniciar a produção e 50% na entrega.</li>
+        <li>Produção: cerca de 2 semanas e meia; o prazo exato é confirmado no fechamento.</li>
+        <li>Entrega pelo Gabriel. Pode haver taxa conforme a região, informada antes de fechar.</li>
+      </ul>
+    </div>
+    <div class="calc" aria-live="polite">
+      <label for="q">Quantos chaveiros?</label>
+      <div class="qty"><button type="button" id="minus" aria-label="Menos 10">−</button><input id="q" type="number" inputmode="numeric" min="1" step="1" value="100"><button type="button" id="plus" aria-label="Mais 10">+</button></div>
+      <div class="chips" id="chips"></div>
+      <div class="total" id="tot">R$ 1.450,00</div>
+      <div class="unit" id="unit">100 × R$ 14,50</div>
+      <div class="warn" id="warn"></div>
+      <a class="btn wa js-wa" id="calcWa" href="https://wa.me/556198193878">Quero orçamento dessa quantidade</a>
+      <p class="fine">Valor só dos produtos. Frete, quando houver, é confirmado pelo Gabriel antes do fechamento.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.form{background:var(--soft)}
+.form .box{max-width:640px;margin:0 auto}
+.form p.sub{color:var(--mut);margin:10px 0 22px}
+.f{display:grid;gap:14px}
+.f label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.f input,.f select{min-height:52px;font:16px Inter,sans-serif;padding:0 14px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink)}
+.f .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.preview{white-space:pre-wrap;background:var(--bg);border:3px dashed var(--line);border-radius:16px;padding:14px;font-size:15px;color:var(--mut)}
+@media(max-width:560px){.f .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band form" id="pedido">
+  <div class="box">
+    <div class="stripe">PEDIDO</div>
+    <h2 style="margin-top:10px">Monte seu pedido em 30 segundos</h2>
+    <p class="sub">Preencha o que souber. O botão abre o WhatsApp da PrintForge com a mensagem pronta; nada é enviado sem você tocar em enviar.</p>
+    <form class="f" id="f">
+      <label>Nome da empresa<input id="emp" autocomplete="organization" placeholder="Ex.: Pizzaria do Bairro"></label>
+      <div class="row">
+        <label>Segmento<select id="seg"></select></label>
+        <label>Quantidade aproximada<input id="fq" type="number" inputmode="numeric" min="1" placeholder="Ex.: 100"></label>
+      </div>
+      <div class="row">
+        <label>Formato<select id="mod"><option value="">Ainda não sei</option><option>Contorno da logo</option><option>Redondo</option></select></label>
+        <label>NFC deve abrir<select id="dest"><option value="">Ainda não sei</option><option>WhatsApp da empresa</option><option>Instagram</option><option>Cardápio / pedidos</option><option>Site ou catálogo</option><option>Outro link</option></select></label>
+      </div>
+      <div class="preview" id="pv"></div>
+      <a class="btn wa" id="formWa" href="https://wa.me/556198193878">Enviar pelo WhatsApp</a>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:var(--blk);color:#c9c9d1;font-size:15px;border-top:8px solid var(--red)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
+footer .fb{display:flex;align-items:center;gap:14px}footer .fb img{width:74px;height:auto}
+footer b{color:#fff;font:400 18px "Russo One",sans-serif}footer a{color:#ff4b40}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div class="fb"><img src="kc-redondo.png" alt=""><div><b>PRINTFORGE STUDIO</b><br>Chaveiros personalizados com NFC<br>Responsável: Gabriel de Almeida Rocha</div></div>
+    <div>WhatsApp: +55 61 9819-3878<br>Instagram: <a href="https://www.instagram.com/printforge01/">@printforge01</a><br>E-mail: printforge01@gmail.com</div>
+    <div>Segunda a sexta, 9h às 18h (Brasília)<br>Cidade Ocidental, Valparaíso, Santa Maria,<br>Gama e Novo Gama</div>
+  </div>
+</footer>
+
+<script>
+{
+const NUM='556198193878';
+const ref=(location.hash||'').replace('#','').replace(/[^a-zA-Z0-9-]/g,'').slice(0,24);
+const sections=['modelos','como-funciona','ideias','precos','pedido'];
+const realRef=sections.includes(ref)?'':ref;
+const tagRef=t=>realRef?t+' (código '+realRef+')':t;
+const waUrl=t=>'https://wa.me/'+NUM+'?text='+encodeURIComponent(tagRef(t));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const USES=[
+ ['Pizzaria','O cliente aproxima e abre o cardápio ou o canal de pedidos.'],
+ ['Hamburgueria','Brinde no pedido que leva direto ao delivery da casa.'],
+ ['Boutique / loja de roupas','Abre o catálogo ou o Instagram com as novidades.'],
+ ['Loja de celulares','Leva ao WhatsApp da loja para acessórios e assistência.'],
+ ['Oficina','Contato rápido para agendar revisão e serviços.'],
+ ['Pet shop','Acesso aos serviços, banho e tosa ou atendimento.'],
+ ['Agropecuária','Contato direto para pedidos e encomendas.'],
+ ['Autoescola','Brinde para alunos com o canal de atendimento da escola.'],
+ ['Outro negócio','Qualquer link que você queira na mão do seu cliente.']
+];
+document.getElementById('uses').innerHTML=USES.map(([n,d])=>`<a class="use" href="${esc(waUrl('Olá! Tenho um(a) '+n.toLowerCase()+' e quero ver um exemplo do chaveiro personalizado com NFC.'))}"><b>${esc(n)}</b><span>${esc(d)}</span><em>Pedir exemplo para ${esc(n.toLowerCase())} →</em></a>`).join('');
+for(const a of document.querySelectorAll('.js-wa[data-msg]'))a.href=waUrl(a.dataset.msg);
+
+const q=document.getElementById('q'),tot=document.getElementById('tot'),unit=document.getElementById('unit'),warn=document.getElementById('warn'),cw=document.getElementById('calcWa');
+document.getElementById('chips').innerHTML=[50,100,150,300,500].map(n=>`<button type="button" data-n="${n}">${n} un.</button>`).join('');
+const calc=()=>{
+  const n=Math.max(0,Math.floor(+q.value||0)),real=Math.max(n,50),pr=real>=150?12:14.5;
+  warn.textContent=n<50?'O pedido mínimo é de 50 unidades; o cálculo usa 50.':(n>=120&&n<150?'Com '+(150-n)+' unidades a mais, o preço cai para R$ 12,00 cada.':'');
+  tot.textContent=brl(real*pr);unit.textContent=real+' × '+brl(pr);
+  cw.href=waUrl('Olá! Quero orçamento de '+real+' chaveiros personalizados com NFC (simulação: '+brl(real*pr)+' em produtos).');
+};
+q.addEventListener('input',calc);
+document.getElementById('minus').onclick=()=>{q.value=Math.max(50,(+q.value||0)-10);calc()};
+document.getElementById('plus').onclick=()=>{q.value=(+q.value||0)+10;calc()};
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){q.value=b.dataset.n;calc()}});
+calc();
+
+const seg=document.getElementById('seg');
+seg.innerHTML='<option value="">Selecione</option>'+USES.map(([n])=>`<option>${esc(n)}</option>`).join('');
+const f=document.getElementById('f'),pv=document.getElementById('pv'),fw=document.getElementById('formWa');
+const msg=()=>{
+  const v=id=>document.getElementById(id).value.trim();
+  let t='Olá! Quero um orçamento de chaveiros personalizados com NFC.';
+  if(v('emp'))t+='\nEmpresa: '+v('emp');if(v('seg'))t+='\nSegmento: '+v('seg');if(v('fq'))t+='\nQuantidade: '+v('fq')+' unidades';if(v('mod'))t+='\nFormato: '+v('mod');if(v('dest'))t+='\nNFC deve abrir: '+v('dest');
+  return t;
+};
+const upd=()=>{pv.textContent=tagRef(msg());fw.href=waUrl(msg())};
+f.addEventListener('input',upd);f.addEventListener('change',upd);f.addEventListener('submit',ev=>ev.preventDefault());upd();
+}
+</script>
+<script>
+(()=>{const v=document.getElementById('demo'),b=document.getElementById('snd');if(!v||!b)return;
+const on=()=>{v.muted=false;v.currentTime=0;v.loop=false;v.controls=true;v.play().catch(()=>{});b.classList.add('off');};
+b.addEventListener('click',on);v.addEventListener('click',()=>{if(v.muted)on();});
+v.addEventListener('ended',()=>{if(!v.muted){v.muted=true;v.loop=true;v.controls=false;v.play().catch(()=>{});b.classList.remove('off');}});})();
+</script>
+</body>
+</html>
