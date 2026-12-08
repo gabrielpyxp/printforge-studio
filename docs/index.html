@@ -52,6 +52,14 @@ h2{font-size:clamp(28px,4vw,42px)}
 .kc.b{width:min(150px,30vw);left:max(-6px,calc(50% - 270px));bottom:4%;--r:-8deg;animation-delay:-2.4s}
 @keyframes sway{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * -.4))}}
 .cap{text-align:center;font-size:13px;color:#b9b9c2;margin-top:12px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.ghost{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px;text-decoration-thickness:3px}
+.how-cta{margin:12px 0 0;font-size:15px;color:#b9b9c2}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;justify-content:center;transform:translateY(140%);transition:transform .25s}
+.sticky.on{transform:none}
+.sticky .btn{width:100%;max-width:520px;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45);border:3px solid #0b0b0d}
+@media(min-width:861px){.sticky{left:auto;right:24px;bottom:24px}.sticky .btn{width:auto}}
+body{padding-bottom:84px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.kc.a{right:2%}.kc.b{left:2%}}
 </style>
 <header class="band hero">
@@ -59,9 +67,13 @@ h2{font-size:clamp(28px,4vw,42px)}
     <div>
       <div class="brand"><img src="kc-contorno.png" alt=""><div><b>PRINTFORGE</b><small>STUDIO</small></div></div>
       <h1>Chaveiros com a <em>sua marca</em> que abrem seu WhatsApp com um toque.</h1>
-      <p class="lead">Brinde personalizado impresso em 3D, com NFC: o cliente aproxima o celular e cai direto no seu WhatsApp, Instagram, cardápio ou site. Ele guarda o chaveiro e não perde seu contato.</p>
-      <a class="btn wa js-wa" data-msg="Olá! Vi a página da PrintForge e quero saber mais sobre os chaveiros personalizados com NFC." href="https://wa.me/556198193878">Pedir orçamento no WhatsApp</a>
-      <div class="meta"><span>A partir de <b>50 unidades</b></span><span>Marca e NFC <b>inclusos</b></span><span>Orçamento <b>sem pagamento antecipado</b></span></div>
+      <p class="lead">Brinde impresso em 3D com chip NFC: o cliente aproxima o celular e cai direto no seu WhatsApp, Instagram ou cardápio. Ele guarda o chaveiro e não perde seu contato.</p>
+      <div class="cta">
+        <a class="btn wa js-wa" data-msg="Olá! Vi o site da PrintForge e quero uma prévia grátis do chaveiro NFC com a logo da minha empresa." href="https://wa.me/556198193878">Quero uma prévia grátis com a minha logo</a>
+        <a class="ghost" href="#precos">Ver preços</a>
+      </div>
+      <p class="how-cta">Mande sua logo no WhatsApp e receba a imagem do seu chaveiro, sem compromisso.</p>
+      <div class="meta"><span>A partir de <b>35 unidades</b> · <b>R$ 14,50</b> cada</span><span>Marca e NFC <b>inclusos</b></span><span>Prévia <b>grátis</b>, sem pagar nada antes</span></div>
     </div>
     <div>
       <div class="stage">
@@ -69,31 +81,10 @@ h2{font-size:clamp(28px,4vw,42px)}
         <div class="phone"><video id="demo" src="printforge-video.mp4" poster="poster2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: os chaveiros PrintForge com NFC e como funcionam"></video><button class="snd" id="snd" type="button" aria-label="Ativar som do vídeo">🔊 Ativar som</button></div>
         <img class="kc b" src="kc-redondo.png" alt="Chaveiro redondo com a logo PrintForge">
       </div>
-      <p class="cap">Toque no vídeo para ouvir como funciona. Seu chaveiro chega configurado e embalado.</p>
+      <p class="cap">🔊 Toque no vídeo para ouvir como funciona. Seu chaveiro chega configurado e embalado.</p>
     </div>
   </div>
 </header>
-
-<style>
-.models .wrap{display:grid;gap:22px}
-.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.mcard{border:4px solid var(--line);border-radius:30px;padding:22px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;background:var(--bg)}
-.mcard img{width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
-.mcard h3{font-size:22px;margin-bottom:6px}.mcard p{margin:0;color:var(--mut)}
-.mnote{font-size:13px;color:var(--mut)}
-@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}.mcard{grid-template-columns:110px minmax(0,1fr)}}
-</style>
-<section class="band models" id="modelos">
-  <div class="wrap">
-    <div class="stripe">MODELOS</div>
-    <h2>Dois formatos, sempre com a sua logo</h2>
-    <div class="mgrid">
-      <div class="mcard"><img src="kc-contorno.png" alt="Modelo contorno da logo"><div><h3>Contorno da logo</h3><p>O chaveiro acompanha o desenho da sua marca. Fica marcante e único, ideal para quem tem um símbolo forte.</p></div></div>
-      <div class="mcard"><img src="kc-redondo.png" alt="Modelo redondo"><div><h3>Redondo</h3><p>Formato clássico com borda colorida. Funciona para qualquer logo e destaca bem nomes longos.</p></div></div>
-    </div>
-    <p class="mnote">Imagens ilustrativas com a marca PrintForge. A proposta do seu chaveiro é feita com a sua logo, em até 4 cores sólidas, e passa por revisão antes da produção.</p>
-  </div>
-</section>
 
 <style>
 .how{background:var(--soft)}
@@ -109,26 +100,12 @@ h2{font-size:clamp(28px,4vw,42px)}
     <div class="stripe">COMO FUNCIONA</div>
     <h2>Do seu logo ao chaveiro na mão do cliente</h2>
     <ol>
-      <li><span class="n">1</span><b>Você manda a logo e o link</b>Diz para onde o NFC deve levar: WhatsApp, Instagram, site, cardápio ou catálogo.</li>
-      <li><span class="n">2</span><b>Montamos a proposta visual</b>Uma prévia com a sua marca, cores e formato. Ajustes simples entram em novas versões.</li>
-      <li><span class="n">3</span><b>Produzimos e entregamos</b>Produção em cerca de 2 semanas e meia após a aprovação; a entrega é feita pelo Gabriel.</li>
+      <li><span class="n">1</span><b>Você manda a logo no WhatsApp</b>E diz para onde o NFC deve levar: WhatsApp, Instagram, site, cardápio ou catálogo.</li>
+      <li><span class="n">2</span><b>Você recebe a prévia grátis</b>A imagem do seu chaveiro com a sua marca, cores e formato. Sem pagar nada antes; ajustes simples entram em novas versões.</li>
+      <li><span class="n">3</span><b>Aprovou? Produzimos e entregamos</b>Produção em cerca de 2 semanas e meia após a aprovação; a entrega é feita pelo Gabriel.</li>
     </ol>
     <p class="note">O NFC funciona em celulares compatíveis com leitura NFC (a maioria dos modelos recentes). Nem todo aparelho tem esse recurso.</p>
-  </div>
-</section>
-
-<style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:26px}
-.use{text-decoration:none;color:inherit;cursor:pointer;background:var(--bg);border:3px solid var(--line);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
-.use:hover{border-color:var(--red);transform:translateY(-2px)}
-.use b{font:400 19px "Russo One",sans-serif}.use span{color:var(--mut);font-size:15px}
-.use em{font-style:normal;font-weight:700;color:var(--red2);font-size:14px;margin-top:4px}
-</style>
-<section class="band" id="ideias">
-  <div class="wrap">
-    <div class="stripe">IDEIAS</div>
-    <h2>Uma ideia para cada tipo de negócio</h2>
-    <div class="grid" id="uses"></div>
+    <a class="btn wa js-wa" style="margin-top:18px" data-msg="Olá! Vi o site da PrintForge e quero uma prévia grátis do chaveiro NFC com a logo da minha empresa." href="https://wa.me/556198193878">Quero minha prévia grátis</a>
   </div>
 </section>
 
@@ -160,7 +137,7 @@ h2{font-size:clamp(28px,4vw,42px)}
       <div class="stripe">PREÇOS</div>
       <h2 style="margin-top:10px">Preço por unidade, já com sua marca e NFC</h2>
       <div class="tiers">
-        <div class="tier"><div>50 a 149 unidades<br><small>pedido mínimo: 50</small></div><b>R$ 14,50</b></div>
+        <div class="tier"><div>35 a 149 unidades<br><small>pedido mínimo: 35</small></div><b>R$ 14,50</b></div>
         <div class="tier hi"><div>150 unidades ou mais<br><small>melhor preço por unidade</small></div><b>R$ 12,00</b></div>
       </div>
       <ul class="terms">
@@ -171,10 +148,10 @@ h2{font-size:clamp(28px,4vw,42px)}
     </div>
     <div class="calc" aria-live="polite">
       <label for="q">Quantos chaveiros?</label>
-      <div class="qty"><button type="button" id="minus" aria-label="Menos 10">−</button><input id="q" type="number" inputmode="numeric" min="1" step="1" value="100"><button type="button" id="plus" aria-label="Mais 10">+</button></div>
+      <div class="qty"><button type="button" id="minus" aria-label="Menos 10">−</button><input id="q" type="number" inputmode="numeric" min="1" step="1" value="50"><button type="button" id="plus" aria-label="Mais 10">+</button></div>
       <div class="chips" id="chips"></div>
-      <div class="total" id="tot">R$ 1.450,00</div>
-      <div class="unit" id="unit">100 × R$ 14,50</div>
+      <div class="total" id="tot">R$ 725,00</div>
+      <div class="unit" id="unit">50 × R$ 14,50</div>
       <div class="warn" id="warn"></div>
       <a class="btn wa js-wa" id="calcWa" href="https://wa.me/556198193878">Quero orçamento dessa quantidade</a>
       <p class="fine">Valor só dos produtos. Frete, quando houver, é confirmado pelo Gabriel antes do fechamento.</p>
@@ -183,36 +160,41 @@ h2{font-size:clamp(28px,4vw,42px)}
 </section>
 
 <style>
-.form{background:var(--soft)}
-.form .box{max-width:640px;margin:0 auto}
-.form p.sub{color:var(--mut);margin:10px 0 22px}
-.f{display:grid;gap:14px}
-.f label{display:grid;gap:6px;font-weight:700;font-size:15px}
-.f input,.f select{min-height:52px;font:16px Inter,sans-serif;padding:0 14px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink)}
-.f .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.preview{white-space:pre-wrap;background:var(--bg);border:3px dashed var(--line);border-radius:16px;padding:14px;font-size:15px;color:var(--mut)}
-@media(max-width:560px){.f .row{grid-template-columns:minmax(0,1fr)}}
+.models .wrap{display:grid;gap:22px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mcard{border:4px solid var(--line);border-radius:30px;padding:22px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;background:var(--bg)}
+.mcard img{width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.mcard h3{font-size:22px;margin-bottom:6px}.mcard p{margin:0;color:var(--mut)}
+.mnote{font-size:13px;color:var(--mut)}
+@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}.mcard{grid-template-columns:110px minmax(0,1fr)}}
 </style>
-<section class="band form" id="pedido">
-  <div class="box">
-    <div class="stripe">PEDIDO</div>
-    <h2 style="margin-top:10px">Monte seu pedido em 30 segundos</h2>
-    <p class="sub">Preencha o que souber. O botão abre o WhatsApp da PrintForge com a mensagem pronta; nada é enviado sem você tocar em enviar.</p>
-    <form class="f" id="f">
-      <label>Nome da empresa<input id="emp" autocomplete="organization" placeholder="Ex.: Pizzaria do Bairro"></label>
-      <div class="row">
-        <label>Segmento<select id="seg"></select></label>
-        <label>Quantidade aproximada<input id="fq" type="number" inputmode="numeric" min="1" placeholder="Ex.: 100"></label>
-      </div>
-      <div class="row">
-        <label>Formato<select id="mod"><option value="">Ainda não sei</option><option>Contorno da logo</option><option>Redondo</option></select></label>
-        <label>NFC deve abrir<select id="dest"><option value="">Ainda não sei</option><option>WhatsApp da empresa</option><option>Instagram</option><option>Cardápio / pedidos</option><option>Site ou catálogo</option><option>Outro link</option></select></label>
-      </div>
-      <div class="preview" id="pv"></div>
-      <a class="btn wa" id="formWa" href="https://wa.me/556198193878">Enviar pelo WhatsApp</a>
-    </form>
+<section class="band models" id="modelos">
+  <div class="wrap">
+    <div class="stripe">MODELOS</div>
+    <h2>Dois formatos, sempre com a sua logo</h2>
+    <div class="mgrid">
+      <div class="mcard"><img src="kc-contorno.png" alt="Modelo contorno da logo"><div><h3>Contorno da logo</h3><p>O chaveiro acompanha o desenho da sua marca. Fica marcante e único, ideal para quem tem um símbolo forte.</p></div></div>
+      <div class="mcard"><img src="kc-redondo.png" alt="Modelo redondo"><div><h3>Redondo</h3><p>Formato clássico com borda colorida. Funciona para qualquer logo e destaca bem nomes longos.</p></div></div>
+    </div>
+    <p class="mnote">Imagens ilustrativas com a marca PrintForge. A proposta do seu chaveiro é feita com a sua logo, em até 4 cores sólidas, e passa por revisão antes da produção.</p>
   </div>
 </section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:26px}
+.use{text-decoration:none;color:inherit;cursor:pointer;background:var(--bg);border:3px solid var(--line);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.use:hover{border-color:var(--red);transform:translateY(-2px)}
+.use b{font:400 19px "Russo One",sans-serif}.use span{color:var(--mut);font-size:15px}
+.use em{font-style:normal;font-weight:700;color:var(--red2);font-size:14px;margin-top:4px}
+</style>
+<section class="band" id="ideias">
+  <div class="wrap">
+    <div class="stripe">IDEIAS</div>
+    <h2>Uma ideia para cada tipo de negócio</h2>
+    <div class="grid" id="uses"></div>
+  </div>
+</section>
+
 
 <style>
 footer{background:var(--blk);color:#c9c9d1;font-size:15px;border-top:8px solid var(--red)}
@@ -224,15 +206,16 @@ footer b{color:#fff;font:400 18px "Russo One",sans-serif}footer a{color:#ff4b40}
   <div class="wrap">
     <div class="fb"><img src="kc-redondo.png" alt=""><div><b>PRINTFORGE STUDIO</b><br>Chaveiros personalizados com NFC<br>Responsável: Gabriel de Almeida Rocha</div></div>
     <div>WhatsApp: +55 61 9819-3878<br>Instagram: <a href="https://www.instagram.com/printforge01/">@printforge01</a><br>E-mail: printforge01@gmail.com</div>
-    <div>Segunda a sexta, 9h às 18h (Brasília)<br>Cidade Ocidental, Valparaíso, Santa Maria,<br>Gama e Novo Gama</div>
+    <div>Segunda a sexta, 9h às 18h (Brasília)<br>Cidade Ocidental, Valparaíso, Santa Maria,<br>Gama, Novo Gama e Luziânia</div>
   </div>
 </footer>
 
+<div class="sticky" id="sticky"><a class="btn wa js-wa" data-msg="Olá! Vi o site da PrintForge e quero uma prévia grátis do chaveiro NFC com a logo da minha empresa." href="https://wa.me/556198193878">💬 Prévia grátis no WhatsApp</a></div>
 <script>
 {
 const NUM='556198193878';
 const ref=(location.hash||'').replace('#','').replace(/[^a-zA-Z0-9-]/g,'').slice(0,24);
-const sections=['modelos','como-funciona','ideias','precos','pedido'];
+const sections=['modelos','como-funciona','ideias','precos','pedido','topo'];
 const realRef=sections.includes(ref)?'':ref;
 const tagRef=t=>realRef?t+' (código '+realRef+')':t;
 const waUrl=t=>'https://wa.me/'+NUM+'?text='+encodeURIComponent(tagRef(t));
@@ -240,45 +223,43 @@ const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const USES=[
- ['Pizzaria','O cliente aproxima e abre o cardápio ou o canal de pedidos.'],
- ['Hamburgueria','Brinde no pedido que leva direto ao delivery da casa.'],
- ['Boutique / loja de roupas','Abre o catálogo ou o Instagram com as novidades.'],
+ ['Lanchonete / pizzaria','O cliente aproxima e abre o cardápio ou o delivery da casa.'],
+ ['Loja de roupas','Abre o catálogo ou o Instagram com as novidades.'],
  ['Loja de celulares','Leva ao WhatsApp da loja para acessórios e assistência.'],
- ['Oficina','Contato rápido para agendar revisão e serviços.'],
- ['Pet shop','Acesso aos serviços, banho e tosa ou atendimento.'],
- ['Agropecuária','Contato direto para pedidos e encomendas.'],
- ['Autoescola','Brinde para alunos com o canal de atendimento da escola.'],
+ ['Oficina / auto center','Volta com a chave do carro e agenda a próxima revisão.'],
+ ['Salão / clínica','O cliente remarca o próximo horário com um toque.'],
  ['Outro negócio','Qualquer link que você queira na mão do seu cliente.']
 ];
 document.getElementById('uses').innerHTML=USES.map(([n,d])=>`<a class="use" href="${esc(waUrl('Olá! Tenho um(a) '+n.toLowerCase()+' e quero ver um exemplo do chaveiro personalizado com NFC.'))}"><b>${esc(n)}</b><span>${esc(d)}</span><em>Pedir exemplo para ${esc(n.toLowerCase())} →</em></a>`).join('');
 for(const a of document.querySelectorAll('.js-wa[data-msg]'))a.href=waUrl(a.dataset.msg);
 
 const q=document.getElementById('q'),tot=document.getElementById('tot'),unit=document.getElementById('unit'),warn=document.getElementById('warn'),cw=document.getElementById('calcWa');
-document.getElementById('chips').innerHTML=[50,100,150,300,500].map(n=>`<button type="button" data-n="${n}">${n} un.</button>`).join('');
+document.getElementById('chips').innerHTML=[35,50,100,150,300].map(n=>`<button type="button" data-n="${n}">${n} un.</button>`).join('');
 const calc=()=>{
-  const n=Math.max(0,Math.floor(+q.value||0)),real=Math.max(n,50),pr=real>=150?12:14.5;
-  warn.textContent=n<50?'O pedido mínimo é de 50 unidades; o cálculo usa 50.':(n>=120&&n<150?'Com '+(150-n)+' unidades a mais, o preço cai para R$ 12,00 cada.':'');
+  const n=Math.max(0,Math.floor(+q.value||0)),real=Math.max(n,35),pr=real>=150?12:14.5;
+  warn.textContent=n<35?'O pedido mínimo é de 35 unidades; o cálculo usa 35.':(n>=120&&n<150?'Com '+(150-n)+' unidades a mais, o preço cai para R$ 12,00 cada.':'');
   tot.textContent=brl(real*pr);unit.textContent=real+' × '+brl(pr);
   cw.href=waUrl('Olá! Quero orçamento de '+real+' chaveiros personalizados com NFC (simulação: '+brl(real*pr)+' em produtos).');
 };
 q.addEventListener('input',calc);
-document.getElementById('minus').onclick=()=>{q.value=Math.max(50,(+q.value||0)-10);calc()};
+document.getElementById('minus').onclick=()=>{q.value=Math.max(35,(+q.value||0)-10);calc()};
 document.getElementById('plus').onclick=()=>{q.value=(+q.value||0)+10;calc()};
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){q.value=b.dataset.n;calc()}});
 calc();
 
-const seg=document.getElementById('seg');
-seg.innerHTML='<option value="">Selecione</option>'+USES.map(([n])=>`<option>${esc(n)}</option>`).join('');
-const f=document.getElementById('f'),pv=document.getElementById('pv'),fw=document.getElementById('formWa');
-const msg=()=>{
-  const v=id=>document.getElementById(id).value.trim();
-  let t='Olá! Quero um orçamento de chaveiros personalizados com NFC.';
-  if(v('emp'))t+='\nEmpresa: '+v('emp');if(v('seg'))t+='\nSegmento: '+v('seg');if(v('fq'))t+='\nQuantidade: '+v('fq')+' unidades';if(v('mod'))t+='\nFormato: '+v('mod');if(v('dest'))t+='\nNFC deve abrir: '+v('dest');
-  return t;
-};
-const upd=()=>{pv.textContent=tagRef(msg());fw.href=waUrl(msg())};
-f.addEventListener('input',upd);f.addEventListener('change',upd);f.addEventListener('submit',ev=>ev.preventDefault());upd();
 }
+</script>
+<script>
+(()=>{
+// Botão fixo: aparece depois que o botão do topo sai da tela
+const st=document.getElementById('sticky'),top=document.querySelector('.hero .btn.wa');
+if(st&&top&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>st.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(top);}
+// Pixel da Meta: preencha o ID para ativar a medição
+const PIXEL_ID='1211750473544256';
+if(PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);fbq('track','PageView');}
+// Todo clique em link do WhatsApp conta como "Contato"
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me/"]');if(a&&window.fbq)fbq('track','Contact',{content_name:(a.textContent||'').trim().slice(0,60)});},true);
+})();
 </script>
 <script>
 (()=>{const v=document.getElementById('demo'),b=document.getElementById('snd');if(!v||!b)return;

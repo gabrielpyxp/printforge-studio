@@ -19,7 +19,7 @@ Este repositório tem duas partes:
 
 Uma página só, sem build: HTML, CSS e JavaScript em `index.html`, mais o vídeo dublado e as imagens dos chaveiros.
 
-- Calculadora de orçamento: de 50 a 149 unidades, R$ 14,50 cada; a partir de 150, R$ 12,00 cada (personalização e NFC inclusos).
+- Calculadora de orçamento: de 35 a 149 unidades, R$ 14,50 cada; a partir de 150, R$ 12,00 cada (personalização e NFC inclusos).
 - Botões de "Pedir orçamento" que abrem o WhatsApp com a mensagem pronta.
 - Vídeo com botão "Ativar som".
 
