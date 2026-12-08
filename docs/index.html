@@ -19,9 +19,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 h1,h2,h3{font-family:"Russo One",Inter,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:.01em}
 h2{font-size:clamp(28px,4vw,42px)}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;font:700 17px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;font:700 17px Inter,sans-serif;text-decoration:none;justify-content:center;text-align:center;border:0;cursor:pointer}
 .btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.wa{background:#1fae5b;color:#fff}.wa:hover{background:#178f4a}
+.wa{background:#13733D;color:#fff}.wa:hover{background:#0f5c31}
 .stripe{display:flex;align-items:center;gap:14px;font:400 13px "Russo One",sans-serif;letter-spacing:.32em;color:var(--mut)}
 .stripe::before,.stripe::after{content:"";height:6px;border-radius:6px;background:var(--red);flex:0 0 42px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -60,6 +60,8 @@ h2{font-size:clamp(28px,4vw,42px)}
 .sticky .btn{width:100%;max-width:520px;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45);border:3px solid #0b0b0d}
 @media(min-width:861px){.sticky{left:auto;right:24px;bottom:24px}.sticky .btn{width:auto}}
 body{padding-bottom:84px}
+.hero-real{display:none}
+@media(max-width:860px){.hero-real{display:block;margin:0 0 18px;border:4px solid var(--line);border-radius:22px;overflow:hidden;max-width:420px}.hero-real img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover}.hero-real figcaption{font-size:13px;color:#b9b9c2;padding:8px 12px;background:#141418}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.kc.a{right:2%}.kc.b{left:2%}}
 </style>
 <header class="band hero">
@@ -68,6 +70,7 @@ body{padding-bottom:84px}
       <div class="brand"><img src="kc-contorno.png" alt=""><div><b>PRINTFORGE</b><small>STUDIO</small></div></div>
       <h1>Chaveiros com a <em>sua marca</em> que abrem seu WhatsApp com um toque.</h1>
       <p class="lead">Brinde impresso em 3D com chip NFC: o cliente aproxima o celular e cai direto no seu WhatsApp, Instagram ou cardápio. Ele guarda o chaveiro e não perde seu contato.</p>
+      <figure class="hero-real"><img src="real-buffet-copas.jpg" alt="Três chaveiros reais feitos pela PrintForge para um buffet e uma empresa de eventos"><figcaption>Chaveiros reais feitos pela PrintForge</figcaption></figure>
       <div class="cta">
         <a class="btn wa js-wa" data-msg="Olá! Vi o site da PrintForge e quero uma prévia grátis do chaveiro NFC com a logo da minha empresa." href="https://wa.me/556198193878">Quero uma prévia grátis com a minha logo</a>
         <a class="ghost" href="#precos">Ver preços</a>
@@ -98,6 +101,7 @@ body{padding-bottom:84px}
 .pics img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover}
 .pics figcaption{font-size:14px;padding:10px 12px;color:var(--mut)}
 @media(max-width:860px){.proof .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pics{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band proof" id="reais">
   <div class="wrap">
@@ -177,7 +181,7 @@ body{padding-bottom:84px}
     </div>
     <div class="calc" aria-live="polite">
       <label for="q">Quantos chaveiros?</label>
-      <div class="qty"><button type="button" id="minus" aria-label="Menos 10">−</button><input id="q" type="number" inputmode="numeric" min="1" step="1" value="50"><button type="button" id="plus" aria-label="Mais 10">+</button></div>
+      <div class="qty"><button type="button" id="minus" aria-label="Menos 10">−</button><input id="q" type="number" inputmode="numeric" min="35" step="1" value="35"><button type="button" id="plus" aria-label="Mais 10">+</button></div>
       <div class="chips" id="chips"></div>
       <div class="total" id="tot">R$ 725,00</div>
       <div class="unit" id="unit">50 × R$ 14,50</div>
