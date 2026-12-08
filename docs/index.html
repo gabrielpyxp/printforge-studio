@@ -87,6 +87,35 @@ body{padding-bottom:84px}
 </header>
 
 <style>
+.proof{background:var(--bg)}
+.proof .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:center}
+.proof .clip{position:relative;justify-self:center;width:min(300px,78vw);aspect-ratio:9/16;border:4px solid var(--line);border-radius:30px;overflow:hidden;background:#111;box-shadow:0 24px 50px -20px rgba(225,6,0,.35)}
+.proof .clip video{width:100%;height:100%;object-fit:cover;display:block}
+.proof .tag{position:absolute;left:12px;top:12px;background:var(--red);color:#fff;font:400 12px "Russo One",sans-serif;letter-spacing:.12em;padding:6px 10px;border-radius:999px}
+.proof p.sub{color:var(--mut);margin:12px 0 20px;max-width:36em}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.pics figure{margin:0;border:4px solid var(--line);border-radius:24px;overflow:hidden}
+.pics img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover}
+.pics figcaption{font-size:14px;padding:10px 12px;color:var(--mut)}
+@media(max-width:860px){.proof .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band proof" id="reais">
+  <div class="wrap">
+    <div class="clip"><span class="tag">FEITO POR NÓS</span><video src="chaveiros-reais.mp4" poster="chaveiros-reais-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: chaveiros reais da PrintForge abrindo o Google e o Instagram das lojas"></video></div>
+    <div>
+      <div class="stripe">FEITOS PELA PRINTFORGE</div>
+      <h2 style="margin-top:10px">Encostou o celular, abriu a página da loja</h2>
+      <p class="sub">Chaveiros que já produzimos para empresas da região: um leva o cliente para avaliar a loja no Google, os outros abrem o Instagram da empresa.</p>
+      <div class="pics">
+        <figure><img src="real-dh-celulares.jpg" alt="Chaveiro real no formato da logo de uma loja de celulares" loading="lazy"><figcaption>Contorno da logo · loja de celulares</figcaption></figure>
+        <figure><img src="real-buffet-copas.jpg" alt="Três chaveiros reais, redondo e em formato de coração, de um buffet e de uma empresa de eventos" loading="lazy"><figcaption>Redondo e contorno · buffet e eventos</figcaption></figure>
+      </div>
+      <a class="btn wa js-wa" data-msg="Olá! Vi os chaveiros no site da PrintForge e quero uma prévia grátis com a logo da minha empresa." href="https://wa.me/556198193878">Quero um desses com a minha logo</a>
+    </div>
+  </div>
+</section>
+
+<style>
 .how{background:var(--soft)}
 .how ol{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .how li{background:var(--bg);border:4px solid var(--line);border-radius:26px;padding:22px}
@@ -173,10 +202,10 @@ body{padding-bottom:84px}
     <div class="stripe">MODELOS</div>
     <h2>Dois formatos, sempre com a sua logo</h2>
     <div class="mgrid">
-      <div class="mcard"><img src="kc-contorno.png" alt="Modelo contorno da logo"><div><h3>Contorno da logo</h3><p>O chaveiro acompanha o desenho da sua marca. Fica marcante e único, ideal para quem tem um símbolo forte.</p></div></div>
-      <div class="mcard"><img src="kc-redondo.png" alt="Modelo redondo"><div><h3>Redondo</h3><p>Formato clássico com borda colorida. Funciona para qualquer logo e destaca bem nomes longos.</p></div></div>
+      <div class="mcard"><img src="real-dh-celulares.jpg" alt="Chaveiro real no formato contorno da logo" loading="lazy" style="border-radius:18px"><div><h3>Contorno da logo</h3><p>O chaveiro acompanha o desenho da sua marca. Fica marcante e único, ideal para quem tem um símbolo forte.</p></div></div>
+      <div class="mcard"><img src="real-buffet-copas.jpg" alt="Chaveiros reais redondo e em formato de coração" loading="lazy" style="border-radius:18px"><div><h3>Redondo</h3><p>Formato clássico com borda colorida. Funciona para qualquer logo e destaca bem nomes longos.</p></div></div>
     </div>
-    <p class="mnote">Imagens ilustrativas com a marca PrintForge. A proposta do seu chaveiro é feita com a sua logo, em até 4 cores sólidas, e passa por revisão antes da produção.</p>
+    <p class="mnote">Fotos de chaveiros reais produzidos pela PrintForge. A proposta do seu chaveiro é feita com a sua logo, em até 4 cores sólidas, e passa por revisão antes da produção.</p>
   </div>
 </section>
 
@@ -215,7 +244,7 @@ footer b{color:#fff;font:400 18px "Russo One",sans-serif}footer a{color:#ff4b40}
 {
 const NUM='556198193878';
 const ref=(location.hash||'').replace('#','').replace(/[^a-zA-Z0-9-]/g,'').slice(0,24);
-const sections=['modelos','como-funciona','ideias','precos','pedido','topo'];
+const sections=['modelos','como-funciona','ideias','precos','pedido','topo','reais'];
 const realRef=sections.includes(ref)?'':ref;
 const tagRef=t=>realRef?t+' (código '+realRef+')':t;
 const waUrl=t=>'https://wa.me/'+NUM+'?text='+encodeURIComponent(tagRef(t));
