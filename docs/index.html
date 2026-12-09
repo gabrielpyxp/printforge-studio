@@ -76,7 +76,7 @@ body{padding-bottom:84px}
         <a class="ghost" href="#precos">Ver preços</a>
       </div>
       <p class="how-cta">Mande sua logo no WhatsApp e receba a imagem do seu chaveiro, sem compromisso.</p>
-      <div class="meta"><span>A partir de <b>35 unidades</b> · <b>R$ 14,50</b> cada</span><span>Marca e NFC <b>inclusos</b></span><span>Prévia <b>grátis</b>, sem pagar nada antes</span></div>
+      <div class="meta"><span>A partir de <b>35 unidades</b> · <b>R$ 12,50</b> cada</span><span>Marca e NFC <b>inclusos</b></span><span>Prévia <b>grátis</b>, sem pagar nada antes</span></div>
     </div>
     <div>
       <div class="stage">
@@ -170,8 +170,8 @@ body{padding-bottom:84px}
       <div class="stripe">PREÇOS</div>
       <h2 style="margin-top:10px">Preço por unidade, já com sua marca e NFC</h2>
       <div class="tiers">
-        <div class="tier"><div>35 a 149 unidades<br><small>pedido mínimo: 35</small></div><b>R$ 14,50</b></div>
-        <div class="tier hi"><div>150 unidades ou mais<br><small>melhor preço por unidade</small></div><b>R$ 12,00</b></div>
+        <div class="tier"><div>35 a 99 unidades<br><small>pedido mínimo: 35</small></div><b>R$ 12,50</b></div>
+        <div class="tier hi"><div>100 unidades ou mais<br><small>melhor preço por unidade</small></div><b>R$ 9,50</b></div>
       </div>
       <ul class="terms">
         <li>Pagamento: 50% para iniciar a produção e 50% na entrega.</li>
@@ -183,8 +183,8 @@ body{padding-bottom:84px}
       <label for="q">Quantos chaveiros?</label>
       <div class="qty"><button type="button" id="minus" aria-label="Menos 10">−</button><input id="q" type="number" inputmode="numeric" min="35" step="1" value="35"><button type="button" id="plus" aria-label="Mais 10">+</button></div>
       <div class="chips" id="chips"></div>
-      <div class="total" id="tot">R$ 725,00</div>
-      <div class="unit" id="unit">50 × R$ 14,50</div>
+      <div class="total" id="tot">R$ 625,00</div>
+      <div class="unit" id="unit">50 × R$ 12,50</div>
       <div class="warn" id="warn"></div>
       <a class="btn wa js-wa" id="calcWa" href="https://wa.me/556198193878">Quero orçamento dessa quantidade</a>
       <p class="fine">Valor só dos produtos. Frete, quando houver, é confirmado pelo Gabriel antes do fechamento.</p>
@@ -267,10 +267,10 @@ document.getElementById('uses').innerHTML=USES.map(([n,d])=>`<a class="use" href
 for(const a of document.querySelectorAll('.js-wa[data-msg]'))a.href=waUrl(a.dataset.msg);
 
 const q=document.getElementById('q'),tot=document.getElementById('tot'),unit=document.getElementById('unit'),warn=document.getElementById('warn'),cw=document.getElementById('calcWa');
-document.getElementById('chips').innerHTML=[35,50,100,150,300].map(n=>`<button type="button" data-n="${n}">${n} un.</button>`).join('');
+document.getElementById('chips').innerHTML=[35,50,100,200,300].map(n=>`<button type="button" data-n="${n}">${n} un.</button>`).join('');
 const calc=()=>{
-  const n=Math.max(0,Math.floor(+q.value||0)),real=Math.max(n,35),pr=real>=150?12:14.5;
-  warn.textContent=n<35?'O pedido mínimo é de 35 unidades; o cálculo usa 35.':(n>=120&&n<150?'Com '+(150-n)+' unidades a mais, o preço cai para R$ 12,00 cada.':'');
+  const n=Math.max(0,Math.floor(+q.value||0)),real=Math.max(n,35),pr=real>=100?9.5:12.5;
+  warn.textContent=n<35?'O pedido mínimo é de 35 unidades; o cálculo usa 35.':(n>=80&&n<100?'Com '+(100-n)+' unidades a mais, o preço cai para R$ 9,50 cada.':'');
   tot.textContent=brl(real*pr);unit.textContent=real+' × '+brl(pr);
   cw.href=waUrl('Olá! Quero orçamento de '+real+' chaveiros personalizados com NFC (simulação: '+brl(real*pr)+' em produtos).');
 };
