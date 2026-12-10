@@ -81,7 +81,7 @@ body{padding-bottom:84px}
     <div>
       <div class="stage">
         <img class="kc a" src="kc-contorno.png" alt="Chaveiro no formato do contorno da logo PrintForge">
-        <div class="phone"><video id="demo" src="printforge-video.mp4?v=5" poster="poster2.jpg?v=5" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: os chaveiros PrintForge com NFC e como funcionam"></video><button class="snd" id="snd" type="button" aria-label="Ativar som do vídeo">🔊 Ativar som</button></div>
+        <div class="phone"><video id="demo" src="printforge-video.mp4?v=6" poster="poster2.jpg?v=6" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: os chaveiros PrintForge com NFC e como funcionam"></video><button class="snd" id="snd" type="button" aria-label="Ativar som do vídeo">🔊 Ativar som</button></div>
         <img class="kc b" src="kc-redondo.png" alt="Chaveiro redondo com a logo PrintForge">
       </div>
       <p class="cap">🔊 Toque no vídeo para ouvir como funciona. Seu chaveiro chega configurado e embalado.</p>
@@ -183,7 +183,7 @@ body{padding-bottom:84px}
       <label for="q">Quantos chaveiros?</label>
       <div class="qty"><button type="button" id="minus" aria-label="Menos 10">−</button><input id="q" type="number" inputmode="numeric" min="35" step="1" value="35"><button type="button" id="plus" aria-label="Mais 10">+</button></div>
       <div class="chips" id="chips"></div>
-      <div class="total" id="tot">R$ 625,00</div>
+      <div class="total" id="tot">R$ 725,00</div>
       <div class="unit" id="unit">50 × R$ 12,50</div>
       <div class="warn" id="warn"></div>
       <a class="btn wa js-wa" id="calcWa" href="https://wa.me/556198193878">Quero orçamento dessa quantidade</a>
@@ -270,7 +270,7 @@ const q=document.getElementById('q'),tot=document.getElementById('tot'),unit=doc
 document.getElementById('chips').innerHTML=[35,50,100,200,300].map(n=>`<button type="button" data-n="${n}">${n} un.</button>`).join('');
 const calc=()=>{
   const n=Math.max(0,Math.floor(+q.value||0)),real=Math.max(n,35),pr=real>=100?9.5:12.5;
-  warn.textContent=n<35?'O pedido mínimo é de 35 unidades; o cálculo usa 35.':(n>=80&&n<100?'Com '+(100-n)+' unidades a mais, o preço cai para R$ 9,50 cada.':'');
+  warn.textContent=n<35?'O pedido mínimo é de 35 unidades; o cálculo usa 35.':(n>=70&&n<100?'Com '+(100-n)+' unidades a mais, o preço cai para R$ 9,50 cada.':'');
   tot.textContent=brl(real*pr);unit.textContent=real+' × '+brl(pr);
   cw.href=waUrl('Olá! Quero orçamento de '+real+' chaveiros personalizados com NFC (simulação: '+brl(real*pr)+' em produtos).');
 };
